@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>СӨЖ2 — Абдумутан Назым Мұхитқызы</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #fffdf8 0%, #fbf6ee 35%, #f7f1e8 100%);
+      background-attachment: fixed;
+      color: #4f4236;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.35;
+      z-index: -1;
+      animation: floatBlob 12s ease-in-out infinite;
+    }
+    body::before {
+      top: -60px;
+      left: -80px;
+      background: #f6e7d8;
+    }
+    body::after {
+      bottom: -80px;
+      right: -70px;
+      background: #efe3cf;
+      animation-delay: 2s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 252, 247, 0.86);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 4px 18px rgba(181, 158, 131, 0.14);
+      padding: 14px 20px;
+      animation: fadeDown 0.9s ease;
+    }
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-size: 22px;
+      font-weight: bold;
+      color: #8b6b4a;
+      letter-spacing: 0.3px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav a {
+      text-decoration: none;
+      color: #7a6045;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(245, 232, 214, 0.78);
+      border: 1px solid rgba(255,255,255,0.8);
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 4px 10px rgba(212, 186, 153, 0.18);
+    }
+    .nav a:hover {
+      background: rgba(243, 227, 205, 0.98);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 18px rgba(212, 186, 153, 0.24);
+    }
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 86px 20px 44px;
+      text-align: center;
+      animation: softAppear 1.2s ease;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: 42px;
+      color: #5f4a32;
+    }
+    .hero p {
+      max-width: 920px;
+      margin: 0 auto;
+      font-size: 18px;
+      color: #6f6254;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 252, 247, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 30px;
+      padding: 32px;
+      margin: 24px 0;
+      box-shadow: 0 14px 36px rgba(181, 158, 131, 0.14);
+      animation: riseUp 0.9s ease both;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 44px rgba(181, 158, 131, 0.2);
+    }
+    h2 {
+      font-size: 34px;
+      color: #5f4a32;
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+    h3 {
+      font-size: 24px;
+      color: #8b6b4a;
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+    h4 {
+      font-size: 20px;
+      color: #9a7b5b;
+      margin-top: 18px;
+      margin-bottom: 10px;
+    }
+    p { margin: 10px 0; }
+    ul { padding-left: 22px; margin: 10px 0; }
+    li { margin: 8px 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .mini {
+      background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(250,244,236,0.95) 100%);
+      border-left: 6px solid #d7b894;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 8px 18px rgba(212, 186, 153, 0.16);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: softAppear 1s ease both;
+    }
+    .mini:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 14px 24px rgba(212, 186, 153, 0.2);
+    }
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      background: linear-gradient(90deg, #f8ecde 0%, #f3e6d7 100%);
+      color: #8b6b4a;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      box-shadow: 0 5px 12px rgba(224, 201, 171, 0.25);
+    }
+    .discussion {
+      background: linear-gradient(180deg, rgba(252,245,235,0.96) 0%, rgba(248,239,227,0.96) 100%);
+      border: 1px solid #ead9c5;
+      border-radius: 20px;
+      padding: 18px;
+      margin-top: 18px;
+      animation: softAppear 1s ease both;
+    }
+    .footer {
+      text-align: center;
+      padding: 30px 20px 50px;
+      color: #847567;
+      font-size: 15px;
+    }
+    .slide-title {
+      font-size: 28px;
+      color: #5f4a32;
+      margin-bottom: 10px;
+    }
+    @keyframes softAppear {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes riseUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatBlob {
+      0% { transform: translateY(0px) translateX(0px) scale(1); }
+      50% { transform: translateY(18px) translateX(12px) scale(1.05); }
+      100% { transform: translateY(0px) translateX(0px) scale(1); }
+    }
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 30px; }
+      h2 { font-size: 28px; }
+      h3 { font-size: 22px; }
+      .card { padding: 22px; }
+      .nav { justify-content: center; }
+      .nav-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="nav">
+      <div class="brand">СӨЖ2 Презентация</div>
+      <div class="nav-links">
+        <a href="#intro">Титул</a>
+        <a href="#plan">Жоспар</a>
+        <a href="#topic1">1-тақырып</a>
+        <a href="#topic2">2-тақырып</a>
+        <a href="#topic3">3-тақырып</a>
+        <a href="#final">Қорытынды</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero" id="intro">
+    <div class="badge">1-слайд • Титул беті</div>
+    <h1>СӨЖ2: Ақпараттық қауіпсіздік және желілік операциялық жүйелер</h1>
+    <p>
+      Орындаған: <b>Абдумутан Назым Мұхитқызы</b><br>
+      Пән: <b>Операциялық жүйелер</b><br>
+      Сабақ уақыты: <b>Сәрсенбі, 10:00</b><br>
+      Оқытушы: <b>Жекамбаева Майгуль Несіпалдықызы</b>
+    </p>
+  </section>
+
+  <div class="container">
+    <section class="card" id="plan">
+      <div class="slide-title">2-слайд. Жоспар</div>
+      <ul>
+        <li>Құпия ақпаратты шифрлау және қорғау</li>
+        <li>Желілік ОЖ мысалы: Linux серверлік ортада</li>
+        <li>Қол жеткізуді басқару механизмдері</li>
+        <li>Әр тақырып бойынша талқылау</li>
+        <li>Қорытынды</li>
+      </ul>
+    </section>
+
+    <section class="card" id="topic1">
+      <div class="badge">3-слайд • 1-тақырып</div>
+      <h2>Құпия ақпаратты шифрлау және қорғау</h2>
+      <p>
+        Құпия ақпаратты қорғау — қазіргі цифрлық қоғамдағы басты міндеттердің бірі. Жеке мәліметтер, парольдер,
+        банктік ақпарат, құжаттар, ұйымның ішкі файлдары сияқты деректер рұқсатсыз ашылып кетсе, ол үлкен қауіпке әкеледі.
+        Сол себепті мұндай мәліметтер арнайы қорғаныс әдістерімен сақталады. Соның ең маңыздысы — шифрлау.
+      </p>
+      <p>
+        Шифрлау дегеніміз — ақпаратты арнайы алгоритм арқылы бастапқы түсінікті күйінен кодталған күйге айналдыру.
+        Яғни бөтен адам көрсе де, оны оқи алмайды. Деректі тек арнайы кілт арқылы ғана қайтадан ашуға болады.
+      </p>
+      <div class="grid">
+        <div class="mini">
+          <h4>Симметриялық шифрлау</h4>
+          <p>Бір кілтпен шифрланады және сол кілтпен қайта ашылады.</p>
+          <ul>
+            <li>Жылдам жұмыс істейді</li>
+            <li>Үлкен файлдарға ыңғайлы</li>
+            <li>Кілтті тарату қиын болуы мүмкін</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h4>Асимметриялық шифрлау</h4>
+          <p>Екі кілт қолданылады: ашық кілт және жабық кілт.</p>
+          <ul>
+            <li>Қауіпсіздігі жоғары</li>
+            <li>Кілт алмасу жеңілдеу</li>
+            <li>Жұмысы баяуырақ</li>
+          </ul>
+        </div>
+      </div>
+      <h3>Қосымша қорғау тәсілдері</h3>
+      <ul>
+        <li>Күрделі пароль орнату</li>
+        <li>Екі факторлы аутентификация</li>
+        <li>Антивирус және брандмауэр</li>
+        <li>Резервтік көшірме жасау</li>
+        <li>Деректерге қолжетімділікті шектеу</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="slide-title">4-слайд. Шифрлаудың маңызы</div>
+      <p>
+        Шифрлау тек теориялық ұғым емес, ол өмірде күнде қолданылатын қорғаныс механизмі. Мысалы, мессенджерлердегі хаттар,
+        банк қосымшалары, сайттарға кіру кезінде берілетін логин мен пароль, бұлттағы файлдар — бәрі дерлік белгілі бір деңгейде шифрланады.
+        Егер бұл қорғаныс болмаса, деректер оңай ұрланар еді.
+      </p>
+      <div class="discussion">
+        <h3>5-слайд. Талқылау 1</h3>
+        <p>
+          Бұл тақырыптан көретініміз — қауіпсіздік бір ғана әдіспен жасалмайды. Шифрлау, пароль саясаты, бақылау және қосымша қорғаныс
+          қатар жүруі керек. Қысқасы, бір есікке бір құлып аздық етеді.
+        </p>
+      </div>
+    </section>
+
+    <section class="card" id="topic2">
+      <div class="badge">6-слайд • 2-тақырып</div>
+      <h2>Желілік ОЖ мысалы: Linux серверлік ортада</h2>
+      <p>
+        Желілік операциялық жүйе — желідегі компьютерлерді, серверлерді және ортақ ресурстарды басқаруға арналған жүйе.
+        Осындай жүйелердің ең белгілі мысалы — Linux. Linux серверлік ортада тұрақтылығымен, қауіпсіздігімен және икемділігімен ерекшеленеді.
+      </p>
+      <div class="grid">
+        <div class="mini">
+          <h4>Тұрақтылық</h4>
+          <p>Linux серверлері ұзақ уақыт бойы тоқтаусыз жұмыс істей алады.</p>
+        </div>
+        <div class="mini">
+          <h4>Қауіпсіздік</h4>
+          <p>Пайдаланушы құқықтары нақты бөлінеді, рұқсатсыз кіру шектеледі.</p>
+        </div>
+        <div class="mini">
+          <h4>Ашық код</h4>
+          <p>Linux тегін және икемді түрде бапталады.</p>
+        </div>
+        <div class="mini">
+          <h4>Икемділік</h4>
+          <p>Оны веб-сервер, файл сервері, DNS сервер немесе дерекқор сервері ретінде қолдануға болады.</p>
+        </div>
+      </div>
+      <h3>Linux серверде орындайтын қызметтер</h3>
+      <ul>
+        <li>Apache, Nginx арқылы веб-сервер болу</li>
+        <li>Samba немесе NFS арқылы файл алмасу</li>
+        <li>Bind арқылы DNS қызметін ұсыну</li>
+        <li>MySQL, PostgreSQL арқылы деректер қорын басқару</li>
+        <li>SSH арқылы қашықтан басқару</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="slide-title">7-слайд. Талқылау 2</div>
+      <p>
+        Linux-тің серверлік ортада кең қолданылуы бекер емес. Сервер үшін ең бастысы — тұрақтылық, сенімділік және бақылау.
+        Linux осы үшеуін де береді. Сондықтан ол университеттерде де, үлкен компанияларда да, дата-орталықтарда да кең таралған.
+      </p>
+    </section>
+
+    <section class="card" id="topic3">
+      <div class="badge">8-слайд • 3-тақырып</div>
+      <h2>Қол жеткізуді басқару механизмдері</h2>
+      <p>
+        Қол жеткізуді басқару — пайдаланушының қандай ресурсқа, қандай деңгейде және қандай шартпен кіре алатынын анықтайтын механизм.
+        Бұл ақпараттық қауіпсіздіктің негізгі бөліктерінің бірі. Себебі барлық адамға бәрін ашып тастау — жүйені қауіпке тастау деген сөз.
+      </p>
+      <h3>Негізгі кезеңдері</h3>
+      <div class="grid">
+        <div class="mini">
+          <h4>Идентификация</h4>
+          <p>Пайдаланушы өзін таныстырады: логин, ID, аты.</p>
+        </div>
+        <div class="mini">
+          <h4>Аутентификация</h4>
+          <p>Жүйе оның шын сол адам екенін тексереді: пароль, код, биометрия.</p>
+        </div>
+        <div class="mini">
+          <h4>Авторизация</h4>
+          <p>Қандай әрекеттерге рұқсат берілетіні анықталады.</p>
+        </div>
+      </div>
+      <h3>Негізгі модельдер</h3>
+      <ul>
+        <li><b>DAC</b> — рұқсатты ресурс иесі береді</li>
+        <li><b>MAC</b> — рұқсатты жүйе қауіпсіздік деңгейі бойынша тағайындайды</li>
+        <li><b>RBAC</b> — рөлге қарай құқық беріледі</li>
+        <li><b>ABAC</b> — уақыт, орын, құрылғы сияқты атрибуттар ескеріледі</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="slide-title">9-слайд. Талқылау 3</div>
+      <p>
+        Қол жеткізуді басқару — қауіпсіздіктің үнсіз күзетшісі. Ол жүйедегі әр әрекетті бақылап, кімге не рұқсат екенін белгілейді.
+        Дұрыс ұйымдастырылған жүйе артық құқықтарды бермейді және ішкі тәртіпті сақтайды.
+      </p>
+    </section>
+
+    <section class="card" id="final">
+      <div class="badge">10-слайд • Қорытынды</div>
+      <h2>Жалпы қорытынды</h2>
+      <p>
+        Құпия ақпаратты шифрлау, Linux серверлік ортасы және қол жеткізуді басқару механизмдері — ақпараттық қауіпсіздіктің өзара байланысты үш маңызды бағыты.
+        Бірі деректерді қорғайды, бірі сенімді серверлік орта береді, ал бірі жүйе ішіндегі тәртіпті қадағалайды.
+      </p>
+      <p>
+        Осы үш бағыт дұрыс қолданылса, жүйе әлдеқайда қауіпсіз, тұрақты және сенімді болады. Сондықтан бұл тақырыптар қазіргі цифрлық ортада өте өзекті.
+      </p>
+    </section>
+  </div>
+
+  <div class="footer">
+    Дайын HTML презентация • СӨЖ2 • 10 слайдтық құрылым • сүт түстес нәзік дизайн
+  </div>
+
+<script>
+// Scroll animation
+const elements = document.querySelectorAll('.card, .mini, .hero');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = 1;
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.2 });
+
+elements.forEach(el => {
+  el.style.opacity = 0;
+  el.style.transform = 'translateY(40px)';
+  el.style.transition = 'all 0.8s ease';
+  observer.observe(el);
+});
+
+// Smooth nav highlight effect
+const links = document.querySelectorAll('.nav a');
+links.forEach(link => {
+  link.addEventListener('click', () => {
+    links.forEach(l => l.style.background = 'rgba(245,232,214,0.7)');
+    link.style.background = '#e8d5c0';
+  });
+});
+</script>
+</body>
+</html>
